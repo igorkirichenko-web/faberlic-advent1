@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#153d2d">
+<title>Волшебный декабрь вместе с FABERLIC</title>
+<style>
+:root{
+  --red:#b92732;--deep-red:#7d1724;--green:#174b36;--deep-green:#0d3025;
+  --gold:#f4cf75;--cream:#fff8e9;--ink:#24352c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 8%,#456b8a 0%,transparent 42%),
+    radial-gradient(ellipse at 15% 30%,#315b69 0%,transparent 35%),
+    linear-gradient(180deg,#101d42 0%,#172b4b 45%,#102d35 100%);
+  background-attachment:fixed;
+}
+.snow,.snow:before,.snow:after{
+  position:fixed;inset:-100px 0 0;pointer-events:none;z-index:5;
+  background-image:radial-gradient(3px 3px at 30px 40px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 90px 130px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 160px 70px,#fff 98%,transparent),
+    radial-gradient(3px 3px at 220px 180px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 280px 30px,#fff 98%,transparent);
+  background-size:320px 240px;animation:snowfall 17s linear infinite;opacity:.7;
+}
+.snow:before,.snow:after{content:"";inset:0;animation-duration:25s;transform:scale(1.3);opacity:.45}
+.snow:after{animation-duration:32s;transform:scale(1.7);opacity:.3}
+@keyframes snowfall{to{background-position:0 700px}}
+.page{position:relative;z-index:1;max-width:1080px;margin:auto;padding:22px 16px 42px}
+.page:before{content:"✦       ✧             ✦       ·          ✧       ✦";
+  display:block;text-align:center;letter-spacing:clamp(8px,3vw,30px);
+  color:#ffe8a6;text-shadow:0 0 12px #fff2bd;font-size:clamp(12px,2vw,20px);opacity:.9}
+.page:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 75%,#9bd8d522,transparent 55%)}
+header{text-align:center;color:#fff8e9;padding:12px 8px 18px}
+.eyebrow{font:700 12px Arial,sans-serif;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(30px,5.5vw,58px);line-height:1.08;margin:12px auto 10px;
+  color:#fff4d8;text-shadow:0 0 8px #fff1bd,0 0 24px #f4c96b,0 4px 0 #78333e,0 8px 24px #0009;
+  font-weight:normal;letter-spacing:.5px}
+.subtitle{font:16px/1.5 Arial,sans-serif;color:#e6f4f4;margin:0 auto;max-width:650px;text-shadow:0 2px 8px #071a2a}
+.progress-wrap{max-width:430px;margin:17px auto 0;font:13px Arial,sans-serif;color:#f8e9c2}
+.progress{height:8px;background:#ffffff30;border-radius:20px;overflow:hidden;margin-top:8px;border:1px solid #ffffff40}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a83d,#fff0a8);transition:width .35s}
+.house{
+  position:relative;max-width:900px;margin:28px auto 0;padding:0 14px 22px;
+  filter:drop-shadow(0 20px 30px #020d20cc);
+}
+.roof{
+  position:relative;margin:0 auto;width:100%;max-width:830px;min-height:150px;
+  background:linear-gradient(145deg,#a72c42 0%,#6e203c 72%,#4e1b39 100%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  box-shadow:inset 0 0 35px #f7c96a44;
+  display:flex;align-items:flex-end;justify-content:center;padding:0 12px 23px;
+}
+.roof:before{content:"";position:absolute;left:-2%;right:-2%;top:46%;height:20px;background:linear-gradient(180deg,#fff 0%,#dceefa 100%);border-radius:50%;
+  box-shadow:0 5px 0 #b5d5e6,0 8px 18px #eaf8ff66}
+.roof h2{position:relative;z-index:1;margin:0;text-align:center;color:#fff5d8;font-size:clamp(17px,3vw,27px);text-shadow:0 0 8px #ffe9a4,0 2px 5px #421426;max-width:520px;letter-spacing:.4px}
+.house-body{
+  position:relative;margin:-1px auto 0;max-width:790px;min-height:430px;
+  padding:28px clamp(12px,4vw,36px) 32px;
+  background:
+    radial-gradient(circle at 50% 0%,#fffdf3 0%,transparent 55%),
+    linear-gradient(135deg,#f4e8d1,#fff9eb 48%,#e8d3b2);
+  border:9px solid #6d2540;border-top:0;
+  border-radius:0 0 22px 22px;
+  box-shadow:inset 0 0 0 4px #d8b66d,inset 0 0 35px #c59c5b55;
+}
+.house-body:before{content:"";position:absolute;inset:10px;border:2px solid #d5ad61;pointer-events:none;border-radius:10px;
+  box-shadow:0 0 0 4px #fff8e655}
+.lights{position:absolute;top:-11px;left:2%;right:2%;height:30px;display:flex;justify-content:space-around;z-index:2}
+.bulb{width:11px;height:16px;border-radius:50% 50% 45% 45%;background:#ffe58a;box-shadow:0 0 9px 3px #ffe58a,0 0 20px #ffe58a88;animation:twinkle 1.5s ease-in-out infinite alternate}
+.bulb:nth-child(3n){background:#f77a76;box-shadow:0 0 9px 3px #f77a76;animation-delay:.4s}
+.bulb:nth-child(3n+1){background:#b6e8bd;box-shadow:0 0 9px 3px #b6e8bd;animation-delay:.8s}
+@keyframes twinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+.calendar{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.window{
+  position:relative;min-height:82px;border:3px solid #f4d27e;border-radius:9px;
+  color:#fff8e9;font:700 clamp(25px,4vw,36px) Georgia,serif;
+  background:
+    radial-gradient(circle at 30% 20%,#e65d64 0%,transparent 45%),
+    linear-gradient(145deg,#b92d49,#751d3c 80%);
+  box-shadow:inset 0 0 0 2px #ffffff42,inset 0 -7px 12px #4c102d66,0 7px 12px #38213d55;
+  text-shadow:0 2px 5px #481329;
+  cursor:pointer;transition:transform .2s,filter .2s,background .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.window:before{content:"";position:absolute;inset:6px;border:1px solid #ffffff70;border-radius:4px;pointer-events:none}
+.window:after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;background:#f7d985;border-radius:50%;box-shadow:0 0 5px #ffe9a8}
+.window:hover{transform:translateY(-4px);filter:brightness(1.12)}
+.window.done{background:radial-gradient(circle at 30% 20%,#54a77b 0%,transparent 45%),linear-gradient(145deg,#28734e,#12432f);border-color:#f1d78c}
+.window.done .check{display:block}
+.check{display:none;position:absolute;right:7px;bottom:4px;font:700 15px Arial;color:#fff2b6}
+.window:focus-visible,button:focus-visible{outline:3px solid #164fbd;outline-offset:3px}
+.window-note{text-align:center;font:12px Arial,sans-serif;color:#79533b;margin-top:8px}
+.doorstep{height:14px;max-width:820px;margin:auto;background:#fff9e9;border-radius:50%;box-shadow:0 8px 0 #d6e5e0}
+.footer{text-align:center;color:#e7eddf;font:13px/1.6 Arial,sans-serif;margin:20px auto 0;max-width:650px}
+.footer strong{color:#f4d68c}
+.modal-backdrop{position:fixed;inset:0;background:#061b16bd;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.show{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:min(100%,480px);background:linear-gradient(145deg,#fff9eb,#f3e1bd);border:5px solid #c79c4b;border-radius:18px;padding:27px 24px 23px;box-shadow:0 20px 60px #0008;text-align:center;animation:pop .28s ease}
+@keyframes pop{from{transform:translateY(15px) scale(.96)}to{transform:translateY(0) scale(1)}}
+.modal-kicker{font:700 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9a672b}
+.modal h3{font-size:30px;color:#8f202a;margin:9px 0 15px}
+.task{font:18px/1.55 Arial,sans-serif;color:#26382d;margin:0 0 22px}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.action{border:0;border-radius:30px;padding:13px 20px;font:700 15px Arial,sans-serif;cursor:pointer}
+.complete{background:#1b603f;color:#fff}
+.close{background:#ead9b9;color:#533d27}
+.modal-done{font:14px Arial,sans-serif;color:#23613f;margin-top:13px;min-height:18px}
+@media(max-width:650px){
+ .page{padding:14px 9px 30px}
+ .house{padding:0 4px 16px;margin-top:20px}
+ .roof{min-height:112px}
+ .roof h2{padding-bottom:0}
+ .house-body{padding:25px 10px 24px;min-height:0;border-width:6px}
+ .calendar{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .window{min-height:69px;font-size:29px}
+ .window-note{font-size:11px}
+ .task{font-size:17px}
+}
+@media(max-width:360px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}.window{min-height:65px}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="page">
+<header>
+  <div style="font-size:34px;color:#ffe8a6;text-shadow:0 0 18px #ffe8a6;margin:0 0 5px" aria-hidden="true">☾ ✧</div>
+  <div class="eyebrow">✧ Праздничная сказка ✧</div>
+  <h1>Волшебный декабрь</h1>
+  <p class="subtitle">Каждый день открывай новое окошко, выполняй маленькое задание и создавай новогоднее настроение вместе с FABERLIC!</p>
+  <div class="progress-wrap">
+    <div><span id="progressText">Выполнено 0 из 31 заданий</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+  </div>
+</header>
+
+<section class="house" aria-label="Адвент календарь в виде зимнего домика">
+  <div class="roof"><h2>Волшебный декабрь<br>вместе с FABERLIC</h2></div>
+  <div style="text-align:center;color:#ffe6a0;font-size:19px;letter-spacing:12px;margin:-4px 0 7px;text-shadow:0 0 12px #ffe6a0" aria-hidden="true">✧ ❄ ✧ ❄ ✧</div>
+  <div class="house-body">
+    <div class="lights" aria-hidden="true">
+      <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    </div>
+    <div class="calendar" id="calendar"></div>
+    <div class="window-note">Нажми на окошко с номером дня и открой сюрприз</div>
+  </div>
+  <div class="doorstep"></div>
+</section>
+<p class="footer">Пусть декабрь будет наполнен <strong>уютом, заботой о себе и маленькими чудесами!</strong><br>Отмечай выполненные задания. Твои отметки сохраняются в этом браузере.</p>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div style="font-size:25px;color:#b48639;text-shadow:0 0 10px #f6d88d" aria-hidden="true">✧ ❄ ✧</div>
+    <div class="modal-kicker" id="modalDay">Окошко 1</div>
+    <h3 id="modalTitle">Твой сюрприз дня</h3>
+    <p class="task" id="modalTask"></p>
+    <div class="modal-actions">
+      <button class="action complete" id="completeButton">✓ Выполнено</button>
+      <button class="action close" id="closeButton">Закрыть</button>
+    </div>
+    <div class="modal-done" id="modalDone" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+const tasks = [
+  "Начинаем адвент! Напиши в чате, какое настроение ты хочешь взять с собой в декабрь. Можно одним словом или эмодзи.",
+  "Минутка заботы о себе. Выдели сегодня 10 минут на приятный ритуал ухода и поделись, что помогает тебе расслабиться.",
+  "Продуктовый интерес. Расскажи, какой продукт FABERLIC тебе особенно нравится или какой давно хотелось попробовать.",
+  "Новогодняя загадка: что зимой укрывает землю белым одеялом и тихо кружится в воздухе? Напиши ответ в чат.",
+  "Маленький совет: составь список из трёх приятных дел, которые хочешь успеть до Нового года.",
+  "Опрос дня: что создаёт новогоднее настроение быстрее всего? Ёлка, музыка, аромат выпечки или огоньки? Выбирай и расскажи почему.",
+  "Задание на красоту. Устрой себе небольшой домашний уход и найди минутку похвалить себя.",
+  "Поговорим о любимом. Какой продукт для дома или ухода ты чаще всего используешь? Поделись своим личным опытом.",
+  "Праздничная идея: выбери фильм или мультфильм, который хочется пересмотреть в декабре, и посоветуй его участникам чата.",
+  "Мини викторина: как называется растение, под которым по традиции целуются на Рождество? Ответ жду в чате.",
+  "Посмотри на свою косметичку или полку ухода. Есть ли там продукт, о котором ты хотела бы узнать больше? Напиши его название.",
+  "Фото настроение! Поделись фотографией зимней детали вокруг себя: чашки чая, украшения, снежного вида или уютного уголка.",
+  "Полезная привычка дня: сделай небольшую паузу, потянись, подыши свежим воздухом и напиши, как изменилось настроение.",
+  "Подарочный вопрос: кому из близких ты уже присматриваешь подарок? Можно поделиться идеей без названия и цены.",
+  "Расскажи о своём любимом аромате. Это может быть запах хвои, цитрусов, выпечки или любимого парфюма.",
+  "Задание FABERLIC: выбери категорию каталога, которую тебе интересно изучить, и расскажи почему.",
+  "Устрой маленький праздник: включи любимую зимнюю песню и отправь в чат название композиции.",
+  "Минутка общения: напиши участнику чата доброе пожелание на сегодняшний день.",
+  "Совет по планированию: запиши одно дело, которое сделает подготовку к празднику спокойнее. Если хочешь, поделись им.",
+  "Продуктовый разговор: какой вопрос о продукции FABERLIC ты давно хотела задать? Напиши его, обсудим вместе.",
+  "Новогодняя загадка: зимой и летом одним цветом. Что это? Ждём версии в чате!",
+  "Забота о себе начинается с малого. Выбери сегодня приятный ритуал: уход, прогулку, отдых или любимую книгу.",
+  "Игра ассоциаций: напиши три слова, которые у тебя ассоциируются с Новым годом.",
+  "Покажи праздничное настроение: поделись фото ёлочной игрушки, украшения или другого новогоднего атрибута.",
+  "Вспомни приятный момент уходящего года. За что ты особенно благодарна этому году?",
+  "Идея подарка: назови три качества хорошего подарка. Что для тебя важнее всего: внимание, польза или впечатление?",
+  "Выбери один продукт FABERLIC, о котором тебе было бы интересно услышать подробнее. Сегодня собираем пожелания.",
+  "Праздничный блиц: мандарины или имбирное печенье? Ёлка или гирлянда? Снег или морозное солнце? Делись ответами!",
+  "Напиши себе доброе пожелание на следующий год. Пусть оно будет искренним и только твоим.",
+  "Финиш уже близко! Поделись самым интересным заданием нашего адвента или тем, что запомнилось больше всего.",
+  "С наступающим Новым годом! Напиши в чат своё главное пожелание всем участникам. Пусть впереди будет больше радости, тепла и приятных открытий!"
+];
+
+const storageKey = "faberlic_advent_done_2026";
+let completed = new Set();
+try { completed = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]")); } catch(e) {}
+let activeDay = 1;
+
+const calendar = document.getElementById("calendar");
+const backdrop = document.getElementById("modalBackdrop");
+const modalTask = document.getElementById("modalTask");
+const modalDay = document.getElementById("modalDay");
+const modalDone = document.getElementById("modalDone");
+const completeButton = document.getElementById("completeButton");
+
+function saveProgress(){
+  try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch(e) {}
+}
+function updateProgress(){
+  const count = completed.size;
+  document.getElementById("progressText").textContent = `Выполнено ${count} из 31 заданий`;
+  document.getElementById("progressBar").style.width = `${count/31*100}%`;
+  document.querySelectorAll(".window").forEach(button => {
+    const day = Number(button.dataset.day);
+    const done = completed.has(day);
+    button.classList.toggle("done", done);
+    button.setAttribute("aria-label", `День ${day}${done ? ", выполнено" : ""}`);
+  });
+}
+function openDay(day){
+  activeDay = day;
+  modalDay.textContent = `День ${day} из 31`;
+  modalTask.textContent = tasks[day-1];
+  const done = completed.has(day);
+  modalDone.textContent = done ? "Это задание уже отмечено как выполненное ✓" : "";
+  completeButton.textContent = done ? "✓ Уже выполнено" : "✓ Выполнено";
+  completeButton.disabled = done;
+  completeButton.style.opacity = done ? ".7" : "1";
+  backdrop.classList.add("show");
+  document.getElementById("closeButton").focus();
+}
+function closeModal(){backdrop.classList.remove("show")}
+for(let day=1;day<=31;day++){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="window";
+  button.dataset.day=day;
+  button.innerHTML=`<span>${day}</span><span class="check">✓</span>`;
+  button.addEventListener("click",()=>openDay(day));
+  calendar.appendChild(button);
+}
+completeButton.addEventListener("click",()=>{
+  completed.add(activeDay);
+  saveProgress();
+  updateProgress();
+  modalDone.textContent="Здорово! Задание отмечено как выполненное ✓";
+  completeButton.textContent="✓ Выполнено";
+  completeButton.disabled=true;
+  completeButton.style.opacity=".7";
+});
+document.getElementById("closeButton").addEventListener("click",closeModal);
+backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeModal()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
+updateProgress();
+</script>
+</body>
+</html>
